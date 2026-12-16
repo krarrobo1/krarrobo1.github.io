@@ -1,28 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang | default: 'en' }}">
   {% include head.html %}
-  <body>
-    <main>
-      {% include header.html %} {% include bio.html %}
-      <section class="articles">
-        {% for post in site.posts %}
-        <article class="article">
-          <h2 class="article-title">
-            <a href="{{site.baseurl}}{{post.url}}"> {{post.title}} </a>
-          </h2>
-          <small class="date">{{post.date | date_to_string}}</small>
-          <div class="categories">
-            {% for c in post.categories %}
-            <a href="#!" data-base-url="{{site.baseurl}}" class="category"
-              >{{c}}</a
-            >
-            {% endfor %}
-          </div>
-        </article>
-        {%endfor%}
+  <body class="home">
+    <main class="page">
+      {% include bio.html %}
+
+      {% if site.data.projects.size > 0 %}
+      <section class="block" aria-labelledby="work">
+        <h2 id="work" class="block-title">Selected work</h2>
+        <ul class="entries">
+          {% for p in site.data.projects %}
+          <li class="entry">
+            <span class="entry-meta">{{ p.year }}</span>
+            <div>
+              <a class="entry-title" href="{{ p.url }}">{{ p.name }}</a>
+              <p class="entry-note">{{ p.summary }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
       </section>
+      {% endif %}
+
+      <section class="block" aria-labelledby="writing">
+        <h2 id="writing" class="block-title">Writing</h2>
+        <ul class="entries">
+          {% for post in site.posts %}
+          <li class="entry">
+            <time class="entry-meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+            <div>
+              <a class="entry-title" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+              {% if post.categories.size > 0 %}<p class="entry-note">{{ post.categories | join: " · " }}</p>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {% if site.data.mixes.size > 0 %}
+      <section class="block" aria-labelledby="mixes">
+        <h2 id="mixes" class="block-title">Mixes</h2>
+        <ul class="entries">
+          {% for m in site.data.mixes %}
+          <li class="entry">
+            <time class="entry-meta" datetime="{{ m.date }}">{{ m.date | date: "%Y-%m-%d" }}</time>
+            <div>
+              <a class="entry-title" href="{{ m.url }}">{{ m.title }}</a>
+              <p class="entry-note">SoundCloud</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="block about" aria-labelledby="about">
+        <h2 id="about" class="block-title">About</h2>
+        <div class="about-body">
+          <img class="portrait" src="{{ site.data.author.dp }}" alt="Portrait of {{ site.data.author.name }}" width="112" height="112" />
+          <div class="prose">
+            {% for para in site.data.author.about %}<p>{{ para }}</p>{% endfor %}
+            <p>Say hello at <a href="mailto:{{ site.data.author.email }}">{{ site.data.author.email }}</a>.</p>
+          </div>
+        </div>
+      </section>
+
       {% include footer.html %}
     </main>
-    {% include category-modal.html%}
   </body>
 </html>

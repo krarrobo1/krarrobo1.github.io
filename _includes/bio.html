@@ -1,15 +1,9 @@
-<section id="bio">
-  <section id="img-wrapper">
-    <img src="{{site.data.author.dp}}" alt="" />
-  </section>
-  <section id="bio-wrapper">
-    <div id="text-wrapper">{{site.data.author.description}}</div>
-    <div id="social-wrapper">
-      {% for i in site.data.author.contact %}
-      <a href="{{i.url}}" target="_blank">
-        <img src="{{site.baseurl}}/assets/icons/{{i.title}}.png" alt="" />
-      </a>
-      {%endfor%}
-    </div>
-  </section>
+<section class="intro" aria-labelledby="intro-name">
+  <h1 id="intro-name" class="intro-name">{{ site.data.author.name }}<span class="cursor" aria-hidden="true"></span></h1>
+  <p class="intro-tagline">{{ site.data.author.tagline }}</p>
+  <ul class="links" aria-label="Find me elsewhere">
+    {% for link in site.data.author.contact %}
+    <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+    {% endfor %}
+  </ul>
 </section>
